@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POEDAGAR 895 - Relógio Masculino Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0C040;
+    --dark: #0a0a0a;
+    --card: #141414;
+    --accent: #1e90ff;
+    --red: #e02020;
+    --text: #e0e0e0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(180deg, #000 0%, #0d0d0d 100%);
+    padding: 20px 20px 30px;
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    padding: 4px 14px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  h1 span { color: var(--gold); }
+
+  .subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #888;
+    margin: 8px 0 20px;
+    text-transform: uppercase;
+  }
+
+  .price-block {
+    margin: 18px 0;
+  }
+
+  .price-old {
+    text-decoration: line-through;
+    color: #555;
+    font-size: 16px;
+  }
+
+  .price-new {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .price-new span { font-size: 22px; }
+
+  .timer-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    padding: 8px 20px;
+    border-radius: 4px;
+    margin: 10px 0;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .timer-icon { font-size: 16px; }
+
+  .stock-line {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 6px 0;
+    text-transform: uppercase;
+  }
+
+  .viewers {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .btn-buy {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1a9e4c, #0d7a38);
+    color: #fff;
+    padding: 16px 36px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(26,158,76,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(26,158,76,0.55);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 50px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
+
+  /* HERO IMAGES */
+  .hero-images {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-images img {
+    width: 100%;
+    display: block;
+  }
+
+  /* FEATURES GRID */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .feat {
+    background: var(--card);
+    border: 1px solid #222;
+    border-left: 3px solid var(--gold);
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #ccc;
+    font-weight: 400;
+  }
+
+  .feat b { color: var(--gold); display: block; font-family: 'Rajdhani', sans-serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+
+  /* SPECS */
+  .specs-img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #222;
+    display: block;
+  }
+
+  /* VARIANTS */
+  .variants-section {
+    background: #060606;
+    padding: 50px 20px;
+  }
+
+  .variants-section .inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .variants-img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    margin-top: 16px;
+  }
+
+  /* REVIEWS */
+  .review-card {
+    background: var(--card);
+    border: 1px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .review-card img {
+    width: 100%;
+    display: block;
+  }
+
+  .review-text {
+    padding: 16px 20px;
+  }
+
+  .stars { color: var(--gold); font-size: 20px; margin-bottom: 6px; }
+
+  .review-quote {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* PACKAGE */
+  .package-img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #222;
+    display: block;
+    margin-top: 16px;
+  }
+
+  /* ORDER FORM */
+  .order-section {
+    background: linear-gradient(180deg, #0a0a0a 0%, #0f0f18 100%);
+    border-top: 1px solid #1a1a1a;
+    padding: 50px 20px;
+  }
+
+  .order-section .inner { max-width: 500px; margin: 0 auto; text-align: center; }
+
+  .form-field {
+    width: 100%;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    color: #e0e0e0;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-field:focus { border-color: var(--gold); }
+
+  .btn-order {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), #a07820);
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-order:hover { opacity: 0.9; }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 12px auto 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #000;
+    border-top: 1px solid #1a1a1a;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .footer-payment {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+
+  .pay-badge {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    color: var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+
+  footer p { color: #555; font-size: 12px; margin-top: 6px; }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 999;
+    background: #1da851;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 50px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(29,168,81,0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Separator line */
+  .gold-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand-badge">POEDAGAR · Modelo 895</div>
+  <h1>POEDAGAR <span>895</span></h1>
+  <p class="subtitle">Relógio Masculino de Alta Precisão</p>
+
+  <div class="price-block">
+    <div class="price-old">Preço normal 3 200 MT</div>
+    <div class="price-new"><span>MT </span>1 700</div>
+    <div style="color:#888;font-size:12px;margin-top:4px;">Preço de promoção hoje</div>
+  </div>
+
+  <div class="timer-bar">
+    <span class="timer-icon">⏱</span>
+    Oferta termina em: <span id="countdown">10:00</span>
+  </div>
+
+  <div class="stock-line">⚠ Restam apenas 8 unidades em stock</div>
+  <div class="viewers">👁 <span id="viewers">34</span> pessoas a ver esta oferta agora</div>
+
+  <a class="btn-buy" href="https://wa.me/258845344050?text=Quero%20comprar%20o%20POEDAGAR%20895">
+    <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Comprar via WhatsApp
+  </a>
+</header>
+
+<div class="gold-line"></div>
+
+<!-- HERO PRODUCT IMAGES -->
+<div class="hero-images">
+  <img src="img_stylish.jpg" alt="POEDAGAR 895 no pulso - Stylish Visual Trend">
+  <img src="img_artistic.jpg" alt="POEDAGAR 895 - Accurate Artistic Design">
+  <img src="img_retro.jpg" alt="Relógio Masculino Retro Men's Watch">
+</div>
+
+<div class="gold-line"></div>
+
+<!-- FEATURES -->
+<section>
+  <div class="section-label">Características</div>
+  <div class="section-title">Porque Escolher o POEDAGAR 895</div>
+  <div class="features-grid">
+    <div class="feat"><b>Design Premium</b>Estético masculino elegante e robusto</div>
+    <div class="feat"><b>Resistente à Água</b>3ATM — aguenta chuva e mergulhos</div>
+    <div class="feat"><b>Vidro Hardlex</b>Janela de mostrador resistente a riscos</div>
+    <div class="feat"><b>Movimento Quartz</b>Alta precisão e baixa manutenção</div>
+    <div class="feat"><b>Pulseira de Couro</b>Couro genuíno confortável 22MM</div>
+    <div class="feat"><b>Calendário</b>Data e dia da semana integrados</div>
+    <div class="feat"><b>Caixa 45MM</b>Tamanho ideal — presença marcante</div>
+    <div class="feat"><b>Certificado</b>Acompanha garantia e caixa POEDAGAR</div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- VARIANTS -->
+<div class="variants-section">
+  <div class="inner">
+    <div class="section-label">Cores Disponíveis</div>
+    <div class="section-title">Escolha o Seu Estilo</div>
+    <img class="variants-img" src="img_variants.jpg" alt="Variantes de cores POEDAGAR 895 - Black Gold, Black Black, Black White">
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- SPECS -->
+<section>
+  <div class="section-label">Especificações Técnicas</div>
+  <div class="section-title">Detalhes do Produto</div>
+  <img class="specs-img" src="img_specs.jpg" alt="Especificações POEDAGAR 895">
+</section>
+
+<div class="gold-line"></div>
+
+<!-- PACKAGE -->
+<section>
+  <div class="section-label">O Que Vem na Caixa</div>
+  <div class="section-title">Pacote Completo</div>
+  <img class="package-img" src="img_package.jpg" alt="Conteúdo do pacote POEDAGAR">
+  <img class="package-img" style="margin-top:16px;" src="img_watchbox.jpg" alt="Relógio POEDAGAR na caixa">
+</section>
+
+<div class="gold-line"></div>
+
+<!-- CURREN COLOR DISPLAY -->
+<section>
+  <div class="section-label">Também Disponível</div>
+  <div class="section-title">CURREN — Variações de Cor</div>
+  <img class="specs-img" src="img_curren.jpg" alt="CURREN Color Display">
+</section>
+
+<div class="gold-line"></div>
+
+<!-- REVIEW -->
+<section>
+  <div class="section-label">Avaliações Reais</div>
+  <div class="section-title">O Que os Clientes Dizem</div>
+
+  <div class="review-card">
+    <img src="img_review.jpg" alt="Cliente com POEDAGAR 895 Black Gold">
+    <div class="review-text">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-quote">"Estou usando há algumas semanas e não apresentou nenhum problema. Até nadei com ele e está em excelente condição. Pelo preço e qualidade, recomendo 100%."</p>
+    </div>
+  </div>
+
+  <div class="review-card" style="background:#111; border:1px solid #1e1e1e; border-radius:8px; padding:20px; margin-bottom:20px;">
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <p class="review-quote" style="margin-top:8px;">"Relógio muito bonito, chegou rápido aqui em Maputo. Qualidade top pelo preço!" — <strong style="color:#999">Carlos M.</strong></p>
+  </div>
+
+  <div class="review-card" style="background:#111; border:1px solid #1e1e1e; border-radius:8px; padding:20px;">
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <p class="review-quote" style="margin-top:8px;">"Comprei para o meu filho como presente e adorou! Parece muito mais caro do que é." — <strong style="color:#999">Ana P.</strong></p>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ORDER FORM -->
+<div class="order-section">
+  <div class="inner">
+    <div class="section-label" style="text-align:center;">Encomendar Agora</div>
+    <div class="section-title" style="text-align:center;">Fazer Pedido</div>
+    <div class="divider"></div>
+    <br>
+
+    <input class="form-field" id="nome" type="text" placeholder="Nome completo">
+    <input class="form-field" id="numero" type="tel" placeholder="Número WhatsApp / Telemóvel">
+    <input class="form-field" id="cidade" type="text" placeholder="Cidade (ex: Maputo, Matola)">
+    <input class="form-field" id="bairro" type="text" placeholder="Bairro">
+    <input class="form-field" id="endereco" type="text" placeholder="Endereço / Referência">
+    <select class="form-field" id="cor">
+      <option value="">Escolha a cor do relógio</option>
+      <option>Black Gold (Preto + Dourado)</option>
+      <option>Black Black (Preto total)</option>
+      <option>Black White (Preto + Branco)</option>
+      <option>Silver Blue (Prata + Azul)</option>
+    </select>
+
+    <button class="btn-order" onclick="enviar()">📦 Enviar Pedido</button>
+
+    <p style="color:#444; font-size:12px; margin-top:16px;">Pagamento na entrega · M-Pesa · e-Mola · Cash</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-family:'Rajdhani',sans-serif; font-size:18px; letter-spacing:2px; color:#fff; margin-bottom:12px;">POEDAGAR 895</div>
+  <div class="footer-payment">
+    <span class="pay-badge">M-Pesa</span>
+    <span class="pay-badge">e-Mola</span>
+    <span class="pay-badge">Cash</span>
+    <span class="pay-badge">Pagamento na entrega</span>
+  </div>
+  <p>Entrega em Maputo e Matola</p>
+  <p style="margin-top:10px;">WhatsApp: +258 845 344 050</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/258845344050">
+  <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+  // COUNTDOWN
+  let time = 600;
+  const cd = document.getElementById('countdown');
+  setInterval(() => {
+    if (time <= 0) { cd.textContent = '0:00'; return; }
+    const m = Math.floor(time / 60);
+    const s = String(time % 60).padStart(2, '0');
+    cd.textContent = m + ':' + s;
+    time--;
+  }, 1000);
+
+  // VIEWERS
+  setInterval(() => {
+    document.getElementById('viewers').textContent = Math.floor(Math.random() * 22) + 25;
+  }, 5000);
+
+  // ORDER
+  function enviar() {
+    const nome = document.getElementById('nome').value.trim();
+    const numero = document.getElementById('numero').value.trim();
+    const cidade = document.getElementById('cidade').value.trim();
+    const bairro = document.getElementById('bairro').value.trim();
+    const endereco = document.getElementById('endereco').value.trim();
+    const cor = document.getElementById('cor').value;
+
+    if (!nome || !numero || !cidade) {
+      alert('Por favor preencha o nome, número e cidade.');
+      return;
+    }
+
+    const msg = `🕐 PEDIDO — POEDAGAR 895 (1700 MT)
+Nome: ${nome}
+Número: ${numero}
+Cidade: ${cidade}
+Bairro: ${bairro}
+Endereço: ${endereco}
+Cor: ${cor || 'Não especificado'}`;
+
+    window.open('https://wa.me/258845344050?text=' + encodeURIComponent(msg));
+  }
+</script>
+</body>
+</html>
